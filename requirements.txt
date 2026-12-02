@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.0
+tables>=3.9        # для читання .h5 (METR-LA)
+scipy>=1.11
+pyyaml>=6.0
+matplotlib>=3.8
+networkx>=3.2
+torch>=2.2         # для train.py / model.py
+pytest>=8.0
+h5py>=3.9         # запасне читання metr-la.h5 зі старим форматом pandas

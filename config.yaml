@@ -1,0 +1,34 @@
+# Конфігурація експерименту (фіксується в статті, розділ 8)
+data:
+  speed_h5: data/metr-la.h5            # DCRNN: https://github.com/liyaguang/DCRNN (data/metr-la.h5)
+  adj_pkl: data/adj_mx.pkl             # data/sensor_graph/adj_mx.pkl з того ж репозиторію
+  source_units: mph                    # METR-LA подано в милях/год; переводимо в км/год
+  zero_is_missing: true                # у METR-LA нуль = немає вимірювання
+  step_minutes: 5
+  input_steps: 12                      # 60 хв
+  horizons_steps: [1, 2, 3]            # 5, 10, 15 хв
+  split: {train: 0.7, val: 0.1, test: 0.2}   # хронологічно, без перемішування
+  ffill_limit_steps: 12                # причинне заповнення не далі ніж на 60 хв
+  max_last_obs_age_steps: 12           # «остання доступна» вимірка не старша за вікно входу
+  use_time_of_day: true
+  use_observed_mask: true
+model:
+  hidden: 64
+  layers: 2
+  max_diffusion_step: 2                # K
+  cl_decay_steps: 2000                 # scheduled sampling (Bengio та ін., 2015)
+train:
+  batch_size: 64
+  epochs: 30
+  lr: 0.01
+  lr_milestones: [20, 30, 40, 50]
+  lr_gamma: 0.1
+  max_grad_norm: 5.0
+  patience: 30
+  min_delta: 0.01
+  seeds: [0, 1, 2, 3, 4]
+  device: auto
+eval:
+  bootstrap_reps: 2000
+  bootstrap_seed: 12345
+  peak_hours: [[7, 10], [16, 19]]      # будні, за часом моменту прогнозу

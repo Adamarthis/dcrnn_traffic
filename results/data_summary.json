@@ -1,0 +1,39 @@
+{
+  "nodes": 207,
+  "directed_links": 1722,
+  "timestamps": 34272,
+  "period": [
+    "2012-03-01 00:00:00",
+    "2012-06-27 23:55:00"
+  ],
+  "step_minutes": 5,
+  "missing_share_percent": 8.11,
+  "train_mean_speed_kmh": 94.28,
+  "train_std_speed_kmh": 20.64,
+  "splits": {
+    "train": {
+      "range": [
+        "2012-03-01 00:00:00",
+        "2012-05-23 07:05:00"
+      ],
+      "steps": 23990,
+      "samples": 23976
+    },
+    "val": {
+      "range": [
+        "2012-05-23 07:10:00",
+        "2012-06-04 04:40:00"
+      ],
+      "steps": 3427,
+      "samples": 3413
+    },
+    "test": {
+      "range": [
+        "2012-06-04 04:45:00",
+        "2012-06-27 23:55:00"
+      ],
+      "steps": 6855,
+      "samples": 6841
+    }
+  }
+}
